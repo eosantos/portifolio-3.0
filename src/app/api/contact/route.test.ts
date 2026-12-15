@@ -211,7 +211,10 @@ describe('POST /api/contact', () => {
     expect(body.reply_to).toBe('joao@test.com');
     expect(body.subject).not.toContain('\n');
     expect(body.subject).not.toContain('\r');
-    expect(body.html).toContain('<script>alert(1)</script>');
+    // O texto do usuário nunca entra como HTML no e-mail: tudo é escapado.
+    expect(body.html).not.toContain('<script>');
+    expect(body.html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
+    expect(body.text).toContain('<script>alert(1)</script>');
   });
 
   it('falha do provedor retorna 500 genérico', async () => {

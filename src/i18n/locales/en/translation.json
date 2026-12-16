@@ -180,5 +180,17 @@
       "backend": "Back-end & Integration",
       "product": "Product & UX"
     }
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Page not found",
+    "description": "The address you tried to open does not exist or has been moved.",
+    "home": "Back to home"
+  },
+  "errorPage": {
+    "title": "Something went wrong",
+    "description": "An unexpected error occurred while loading this page. Please try again.",
+    "retry": "Try again",
+    "home": "Back to home"
   }
 }

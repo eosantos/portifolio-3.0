@@ -180,5 +180,17 @@
       "backend": "Back-end & Integração",
       "product": "Produto & UX"
     }
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Página não encontrada",
+    "description": "O endereço que você tentou acessar não existe ou foi movido.",
+    "home": "Voltar ao início"
+  },
+  "errorPage": {
+    "title": "Algo deu errado",
+    "description": "Ocorreu um erro inesperado ao carregar esta página. Tente novamente.",
+    "retry": "Tentar novamente",
+    "home": "Voltar ao início"
   }
 }

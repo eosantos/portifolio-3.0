@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { gsap } from 'gsap';
 import { media } from '@/styles/media';
@@ -319,9 +319,14 @@ const ScrollIndicator = styled.div`
 export default function HomeSection() {
   const { t } = useTranslation();
   const { scrollYProgress } = useScroll();
-  const isReducedMotion =
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Lido após montar para o HTML do servidor e a primeira renderização serem idênticos.
+  const [isReducedMotion, setIsReducedMotion] = useState(false);
+
+  useEffect(() => {
+    setIsReducedMotion(
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
+  }, []);
 
   const eyebrowRef = useRef<HTMLParagraphElement | null>(null);
   const lineRefs = useRef<Array<HTMLSpanElement | null>>([]);

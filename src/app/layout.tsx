@@ -1,6 +1,7 @@
 import { FadeWrapper, SplashWrapper } from '@/components/splash';
 import PageTransition from '@/components/transition/PageTransition';
 import '@/i18n';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from '@/lib/site';
 import { LanguageProvider } from '@/providers/LanguageProvider';
 import { ThemeProvider } from '@/providers/ThemeProvider';
 import type { Metadata } from 'next';
@@ -13,47 +14,27 @@ const catamaran = Catamaran({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Dudev – Desenvolvedor Front-end',
-    template: '%s | Dudev'
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`
   },
-  description:
-    'Portfólio de Eduardo – Desenvolvedor Front-end focado em performance, acessibilidade e design moderno.',
-  keywords: [
-    'Desenvolvedor Front-end',
-    'React Developer',
-    'Portfólio Dev',
-    'Next.js',
-    'Eduardo Dev',
-    'Frontend Developer',
-    'UI Developer'
-  ],
-  authors: [{ name: 'Eduardo', url: 'https://dudev.com.br' }],
-  creator: 'Eduardo',
-  metadataBase: new URL('https://dudev.com.br'),
+  description: SITE_DESCRIPTION,
+  authors: [{ name: 'Eduardo', url: SITE_URL }],
+  alternates: { canonical: '/' },
   openGraph: {
-    title: 'Dudev – Desenvolvedor Front-end',
+    title: SITE_TITLE,
     description:
       'Portfólio de Eduardo com foco em interfaces modernas e performáticas.',
-    url: 'https://dudev.com.br',
-    siteName: 'Dudev',
-    images: [
-      {
-        url: '/assets/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Imagem de capa do site Dudev'
-      }
-    ],
+    url: SITE_URL,
+    siteName: SITE_NAME,
     locale: 'pt_BR',
     type: 'website'
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Dudev – Desenvolvedor Front-end',
-    description: 'Interfaces modernas, acessíveis e performáticas.',
-    images: ['/assets/og-image.png'],
-    creator: '@dudev'
+    title: SITE_TITLE,
+    description: 'Interfaces modernas, acessíveis e performáticas.'
   }
 };
 

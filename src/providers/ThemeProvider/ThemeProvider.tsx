@@ -19,19 +19,25 @@ export function useTheme() {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [isDark, setIsDark] = useState(() => {
-    if (typeof window === 'undefined') return true;
-    return document.documentElement.classList.contains('dark');
-  });
+  // Servidor e primeira renderização do cliente precisam ser iguais (evita erro de hidratação):
+  // começa escuro e, ao montar, lê o tema que o script do <head> já aplicou no <html>.
+  const [isDark, setIsDark] = useState(true);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    setIsDark(document.documentElement.classList.contains('dark'));
+    setReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
     const root = document.documentElement;
     const newTheme = isDark ? 'dark' : 'light';
 
     root.classList.remove(isDark ? 'light' : 'dark');
     root.classList.add(newTheme);
     localStorage.setItem('theme', newTheme);
-  }, [isDark]);
+  }, [isDark, ready]);
 
   function toggleTheme() {
     setIsDark((prev) => !prev);

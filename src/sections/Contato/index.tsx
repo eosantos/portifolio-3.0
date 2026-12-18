@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, FormEvent, ChangeEvent } from 'react';
+import { useEffect, useState, FormEvent, ChangeEvent } from 'react';
 import { media } from '@/styles/media';
 import { useTranslation } from 'react-i18next';
 import Reveal from '@/components/Reveal';
@@ -392,7 +392,12 @@ export default function ContatoSection() {
     setStatusMessage('');
   };
 
-  const isMobile = typeof window !== 'undefined' && window.innerWidth < 480;
+  // Lido após montar para o HTML do servidor e a primeira renderização serem idênticos.
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    setIsMobile(window.innerWidth < 480);
+  }, []);
 
   return (
     <Section id="contato" aria-labelledby="contato-eyebrow">

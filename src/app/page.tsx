@@ -1,5 +1,3 @@
-'use client';
-
 import { ScrollProgressProvider } from '@/hooks/useScrollProgress';
 import Home from '@/sections/Home';
 import Manifesto from '@/sections/Manifesto';

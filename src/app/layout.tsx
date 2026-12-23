@@ -9,9 +9,10 @@ import type { Metadata } from 'next';
 import { Catamaran } from 'next/font/google';
 import Script from 'next/script';
 
+// Fonte variável: um único arquivo cobre todos os pesos (antes eram 9 arquivos, um por peso).
 const catamaran = Catamaran({
   subsets: ['latin'],
-  weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900']
+  display: 'swap'
 });
 
 export const metadata: Metadata = {

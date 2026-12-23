@@ -27,6 +27,9 @@ const Content = styled.div<{ $ready: boolean }>`
       : ''}
 `;
 
+// A abertura roda só na primeira visita da sessão: quem navega ou recarrega entra direto.
+const SPLASH_SEEN_KEY = 'splash-seen';
+
 export default function SplashWrapper({
   children
 }: {
@@ -35,8 +38,27 @@ export default function SplashWrapper({
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    let alreadySeen = false;
+    try {
+      alreadySeen = sessionStorage.getItem(SPLASH_SEEN_KEY) === '1';
+    } catch {
+      // storage indisponível (modo privado, bloqueio): segue com a abertura normal
+    }
+    const reducedMotion =
+      window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches === true;
+
+    if (alreadySeen || reducedMotion) {
+      setIsLoading(false);
+      return;
+    }
+
     // Wait for SplashScreen to signal completion via custom event
     const handleSplashComplete = () => {
+      try {
+        sessionStorage.setItem(SPLASH_SEEN_KEY, '1');
+      } catch {
+        // sem storage: a abertura simplesmente roda de novo na próxima visita
+      }
       setIsLoading(false);
     };
 

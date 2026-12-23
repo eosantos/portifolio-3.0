@@ -86,7 +86,7 @@ const ProjectCard = styled.article`
     transform 0.2s ease,
     box-shadow 0.2s ease,
     border-color 0.2s ease;
-  max-height: 530px;
+  max-height: 590px;
 
   &:hover {
     transform: translateY(-4px);
@@ -159,6 +159,124 @@ const CoverTitle = styled.span`
   z-index: 2;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 `;
+
+const MONO_FONT =
+  "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace";
+
+// Capa desenhada em código: sempre escura (como um cartão de código), com um brilho
+// na cor de destaque do projeto e uma grade discreta. Sem fotos nem logos de terceiros.
+const CoverArtWrap = styled.div<{
+  $accent: CoverArtConfig['accent'];
+  $fill: boolean;
+}>`
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  overflow: hidden;
+  padding: 1.5rem;
+  color: #f8f8f2;
+  border-bottom: 1px solid ${({ theme }) => theme.currentline};
+  background:
+    radial-gradient(
+      120% 90% at 100% 0%,
+      ${({ theme, $accent }) => theme[$accent]}33 0%,
+      transparent 60%
+    ),
+    linear-gradient(135deg, #282a36 0%, #1e1f29 100%);
+
+  ${({ $fill }) =>
+    $fill
+      ? `
+    position: absolute;
+    inset: 0;
+    border-bottom: 0;
+  `
+      : `
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 190px;
+  `}
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(98, 114, 164, 0.18) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(98, 114, 164, 0.18) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: linear-gradient(180deg, transparent 0%, #000 100%);
+    pointer-events: none;
+  }
+`;
+
+const CoverMonogram = styled.span<{ $accent: CoverArtConfig['accent'] }>`
+  position: absolute;
+  top: -0.5rem;
+  right: 1rem;
+  font-family: ${MONO_FONT};
+  font-size: 9rem;
+  font-weight: 800;
+  line-height: 1;
+  color: ${({ theme, $accent }) => theme[$accent]};
+  opacity: 0.18;
+  user-select: none;
+  pointer-events: none;
+`;
+
+const CoverAccentBar = styled.span<{ $accent: CoverArtConfig['accent'] }>`
+  position: relative;
+  width: 2.5rem;
+  height: 3px;
+  border-radius: 2px;
+  background: ${({ theme, $accent }) => theme[$accent]};
+`;
+
+const CoverCompany = styled.span`
+  position: relative;
+  font-family: ${MONO_FONT};
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+`;
+
+const CoverSegment = styled.span`
+  position: relative;
+  font-size: 0.9rem;
+  color: rgba(248, 248, 242, 0.72);
+`;
+
+const CardTitle = styled.h3`
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: ${({ theme }) => theme.text};
+`;
+
+function CoverArt({
+  config,
+  t,
+  fill = false
+}: {
+  config: CoverArtConfig;
+  t: (key: string) => string;
+  fill?: boolean;
+}) {
+  return (
+    <CoverArtWrap $accent={config.accent} $fill={fill}>
+      <CoverMonogram $accent={config.accent} aria-hidden="true">
+        {config.monogram}
+      </CoverMonogram>
+      <CoverAccentBar $accent={config.accent} />
+      <CoverCompany>{t(config.company)}</CoverCompany>
+      <CoverSegment>{t(config.segment)}</CoverSegment>
+    </CoverArtWrap>
+  );
+}
 
 const CardContent = styled.div`
   display: flex;
@@ -690,6 +808,13 @@ const getTechIcon = (techName: string) => {
   return icons[techName] || GenericIcon;
 };
 
+interface CoverArtConfig {
+  accent: 'purple' | 'orange' | 'cyan';
+  monogram: string;
+  company: string;
+  segment: string;
+}
+
 interface FeaturedProject {
   id: string;
   name: string;
@@ -700,6 +825,7 @@ interface FeaturedProject {
   technologies: string[];
   coverColor?: string;
   coverImage?: string;
+  coverArt?: CoverArtConfig;
 }
 
 interface AllProject {
@@ -712,6 +838,7 @@ interface AllProject {
   type: 'internal' | 'study' | 'training' | 'technicalChallenge';
   coverColor?: string;
   coverImage?: string;
+  coverArt?: CoverArtConfig;
 }
 
 const featuredProjects: FeaturedProject[] = [
@@ -733,8 +860,12 @@ const featuredProjects: FeaturedProject[] = [
       'Styled Components',
       'React Hooks'
     ],
-    coverColor: '#1a1a2e',
-    coverImage: '/assets/mockups/mockupMagalu.jpeg'
+    coverArt: {
+      accent: 'purple',
+      monogram: 'M',
+      company: 'projects.featured1.company',
+      segment: 'projects.featured1.segment'
+    }
   },
   {
     id: 'featured2',
@@ -749,8 +880,12 @@ const featuredProjects: FeaturedProject[] = [
       'projects.featured2.highlights.3'
     ],
     technologies: ['Next.js', 'TypeScript', 'Styled Components', 'REST APIs'],
-    coverColor: '#16213e',
-    coverImage: '/assets/mockups/mockupEqseed.jpeg'
+    coverArt: {
+      accent: 'orange',
+      monogram: 'E',
+      company: 'projects.featured2.company',
+      segment: 'projects.featured2.segment'
+    }
   },
   {
     id: 'featured3',
@@ -765,8 +900,12 @@ const featuredProjects: FeaturedProject[] = [
       'projects.featured3.highlights.3'
     ],
     technologies: ['React', 'TypeScript', 'VTEX IO', 'Sass'],
-    coverColor: '#0f0f23',
-    coverImage: '/assets/mockups/mockupSamsung.jpeg'
+    coverArt: {
+      accent: 'cyan',
+      monogram: 'S',
+      company: 'projects.featured3.company',
+      segment: 'projects.featured3.segment'
+    }
   }
 ];
 
@@ -782,8 +921,12 @@ const allProjects: AllProject[] = [
       'React Hooks'
     ],
     type: 'internal',
-    coverColor: '#1a1a2e',
-    coverImage: '/assets/mockups/mockupMagalu.jpeg'
+    coverArt: {
+      accent: 'purple',
+      monogram: 'M',
+      company: 'projects.featured1.company',
+      segment: 'projects.featured1.segment'
+    }
   },
   {
     id: 'featured2',
@@ -791,8 +934,12 @@ const allProjects: AllProject[] = [
     shortDesc: 'projects.featured2.shortDesc',
     technologies: ['Next.js', 'TypeScript', 'Styled Components', 'REST APIs'],
     type: 'internal',
-    coverColor: '#16213e',
-    coverImage: '/assets/mockups/mockupEqseed.jpeg'
+    coverArt: {
+      accent: 'orange',
+      monogram: 'E',
+      company: 'projects.featured2.company',
+      segment: 'projects.featured2.segment'
+    }
   },
   {
     id: 'featured3',
@@ -800,8 +947,12 @@ const allProjects: AllProject[] = [
     shortDesc: 'projects.featured3.shortDesc',
     technologies: ['React', 'TypeScript', 'VTEX IO', 'Sass'],
     type: 'internal',
-    coverColor: '#0f0f23',
-    coverImage: '/assets/mockups/mockupSamsung.jpeg'
+    coverArt: {
+      accent: 'cyan',
+      monogram: 'S',
+      company: 'projects.featured3.company',
+      segment: 'projects.featured3.segment'
+    }
   },
   {
     id: 'project4',
@@ -874,13 +1025,18 @@ function FeaturedCard({
   return (
     <Reveal key={project.id} delay={index * 80} y={16}>
       <ProjectCard>
-        <CardCover
-          $bgColor={project.coverColor}
-          $coverImage={project.coverImage}
-        >
-          <CoverTitle>{t(project.name)}</CoverTitle>
-        </CardCover>
+        {project.coverArt ? (
+          <CoverArt config={project.coverArt} t={t} />
+        ) : (
+          <CardCover
+            $bgColor={project.coverColor}
+            $coverImage={project.coverImage}
+          >
+            <CoverTitle>{t(project.name)}</CoverTitle>
+          </CardCover>
+        )}
         <CardContent>
+          {project.coverArt ? <CardTitle>{t(project.name)}</CardTitle> : null}
           <CardMeta>
             <CardPeriod>
               {t('projects.period')}: {t(project.period)}
@@ -923,13 +1079,18 @@ function AllProjectCard({
   return (
     <Reveal key={project.id} delay={index * 60} y={12}>
       <ProjectCard>
-        <CardCover
-          $bgColor={project.coverColor}
-          $coverImage={project.coverImage}
-        >
-          <CoverTitle>{t(project.name)}</CoverTitle>
-        </CardCover>
+        {project.coverArt ? (
+          <CoverArt config={project.coverArt} t={t} />
+        ) : (
+          <CardCover
+            $bgColor={project.coverColor}
+            $coverImage={project.coverImage}
+          >
+            <CoverTitle>{t(project.name)}</CoverTitle>
+          </CardCover>
+        )}
         <CardContent>
+          {project.coverArt ? <CardTitle>{t(project.name)}</CardTitle> : null}
           <CardMeta>
             {project.type === 'study' && (
               <CardType>{t('projects.studyProject')}</CardType>
@@ -1070,7 +1231,11 @@ function ProjectModal({
         <ModalBody>
           <ModalLeftColumn>
             <ModalMedia $coverImage={project.coverImage}>
-              <ModalMediaTitle>{t(project.name)}</ModalMediaTitle>
+              {project.coverArt ? (
+                <CoverArt config={project.coverArt} t={t} fill />
+              ) : (
+                <ModalMediaTitle>{t(project.name)}</ModalMediaTitle>
+              )}
             </ModalMedia>
           </ModalLeftColumn>
           <ModalRightColumn>

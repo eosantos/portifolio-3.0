@@ -809,7 +809,7 @@ const getTechIcon = (techName: string) => {
 };
 
 interface CoverArtConfig {
-  accent: 'purple' | 'orange' | 'cyan';
+  accent: 'purple' | 'orange' | 'cyan' | 'pink' | 'green' | 'yellow';
   monogram: string;
   company: string;
   segment: string;
@@ -962,8 +962,12 @@ const allProjects: AllProject[] = [
     link: 'https://event-platform-eosantos.vercel.app',
     github: 'https://github.com/eosantos/event-platform',
     type: 'study',
-    coverColor: '#1a1a2e',
-    coverImage: '/assets/mockups/mockupAdobe.jpeg'
+    coverArt: {
+      accent: 'pink',
+      monogram: 'P',
+      company: 'projects.project4.name',
+      segment: 'projects.project4.segment'
+    }
   },
   {
     id: 'project5',
@@ -973,8 +977,12 @@ const allProjects: AllProject[] = [
     link: '',
     github: 'https://github.com/eosantos/grao-food_v2',
     type: 'technicalChallenge',
-    coverColor: '#5a3525',
-    coverImage: '/assets/mockups/mockupFood.jpeg'
+    coverArt: {
+      accent: 'yellow',
+      monogram: 'G',
+      company: 'projects.project5.name',
+      segment: 'projects.project5.segment'
+    }
   },
   {
     id: 'project6',
@@ -984,8 +992,12 @@ const allProjects: AllProject[] = [
     link: '',
     github: 'https://github.com/eosantos/desenvolvedor-cadastra',
     type: 'technicalChallenge',
-    coverColor: '#16213e',
-    coverImage: '/assets/mockups/mockupCadastra.jpeg'
+    coverArt: {
+      accent: 'purple',
+      monogram: 'C',
+      company: 'projects.project6.name',
+      segment: 'projects.project6.segment'
+    }
   },
   {
     id: 'project7',
@@ -995,8 +1007,12 @@ const allProjects: AllProject[] = [
     link: '',
     github: 'https://github.com/eosantos/clima-tempo',
     type: 'technicalChallenge',
-    coverColor: '#1b4965',
-    coverImage: '/assets/mockups/mockupClimaTempo.jpeg'
+    coverArt: {
+      accent: 'cyan',
+      monogram: 'C',
+      company: 'projects.project7.name',
+      segment: 'projects.project7.segment'
+    }
   },
   {
     id: 'project8',
@@ -1006,8 +1022,27 @@ const allProjects: AllProject[] = [
     link: 'https://ecommerce-reactjs-app.vercel.app/',
     github: 'https://github.com/eosantos/ecommerce-reactjs-app',
     type: 'technicalChallenge',
-    coverColor: '#1a1a2e',
-    coverImage: '/assets/mockups/muckupEcommerce.jpeg'
+    coverArt: {
+      accent: 'green',
+      monogram: 'E',
+      company: 'projects.project8.name',
+      segment: 'projects.project8.segment'
+    }
+  },
+  {
+    id: 'project9',
+    name: 'projects.project9.name',
+    shortDesc: 'projects.project9.shortDesc',
+    technologies: ['React', 'TypeScript', 'Vite', 'TailwindCSS'],
+    link: 'https://marketplace-nfts-ten.vercel.app/',
+    github: 'https://github.com/eosantos/marketplace-nfts',
+    type: 'technicalChallenge',
+    coverArt: {
+      accent: 'orange',
+      monogram: 'K',
+      company: 'projects.project9.name',
+      segment: 'projects.project9.segment'
+    }
   }
 ];
 
@@ -1036,7 +1071,9 @@ function FeaturedCard({
           </CardCover>
         )}
         <CardContent>
-          {project.coverArt ? <CardTitle>{t(project.name)}</CardTitle> : null}
+          {project.coverArt && project.coverArt.company !== project.name ? (
+            <CardTitle>{t(project.name)}</CardTitle>
+          ) : null}
           <CardMeta>
             <CardPeriod>
               {t('projects.period')}: {t(project.period)}
@@ -1090,7 +1127,9 @@ function AllProjectCard({
           </CardCover>
         )}
         <CardContent>
-          {project.coverArt ? <CardTitle>{t(project.name)}</CardTitle> : null}
+          {project.coverArt && project.coverArt.company !== project.name ? (
+            <CardTitle>{t(project.name)}</CardTitle>
+          ) : null}
           <CardMeta>
             {project.type === 'study' && (
               <CardType>{t('projects.studyProject')}</CardType>

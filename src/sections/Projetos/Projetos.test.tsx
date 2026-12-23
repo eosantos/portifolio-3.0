@@ -129,18 +129,18 @@ describe('ProjetosSection', () => {
   it('shows technical challenge badge for technical challenge projects', () => {
     renderWithProviders(<Projetos />);
     const badges = screen.getAllByText('projects.technicalChallenge');
-    // 4 projects have type 'technicalChallenge': project5, project6, project7, project8
-    expect(badges.length).toBe(4);
+    // 5 projects have type 'technicalChallenge': project5, project6, project7, project8, project9
+    expect(badges.length).toBe(5);
   });
 
   it('has view project and view repo links for personal projects', () => {
     renderWithProviders(<Projetos />);
     const viewProjectLinks = screen.getAllByText('projects.viewProject');
     const viewRepoLinks = screen.getAllByText('projects.viewRepo');
-    // 2 personal projects (project4, project8) have viewProject links
-    // 5 allProjects have viewRepo links (all have github)
-    expect(viewProjectLinks.length).toBe(2);
-    expect(viewRepoLinks.length).toBe(5);
+    // 3 personal projects (project4, project8, project9) have viewProject links
+    // 6 allProjects have viewRepo links (all have github)
+    expect(viewProjectLinks.length).toBe(3);
+    expect(viewRepoLinks.length).toBe(6);
   });
 
   it('does not have external links for internal projects', () => {
@@ -148,10 +148,10 @@ describe('ProjetosSection', () => {
     // Internal projects (featured1, featured2, featured3 in allProjects) should not have viewProject/viewRepo links
     const viewProjectLinks = screen.getAllByText('projects.viewProject');
     const viewRepoLinks = screen.getAllByText('projects.viewRepo');
-    // Only project4 and project8 have viewProject links (2 total)
-    // All 5 allProjects have viewRepo links via github
-    expect(viewProjectLinks.length).toBe(2);
-    expect(viewRepoLinks.length).toBe(5);
+    // Only project4, project8 and project9 have viewProject links (3 total)
+    // All 6 allProjects have viewRepo links via github
+    expect(viewProjectLinks.length).toBe(3);
+    expect(viewRepoLinks.length).toBe(6);
   });
 
   it('opens modal when view more is clicked on featured card', () => {

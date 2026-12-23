@@ -6,7 +6,8 @@ export const lightTheme = {
   currentline: '#44475a',
   selection: '#44475a',
   foreground: '#f8f8f2',
-  comment: '#6272a4',
+  // Contraste 5.1:1 sobre #f8f8f2 (o #6272a4 original dava 4.4:1, abaixo do mínimo WCAG AA de 4.5:1)
+  comment: '#586899',
   cyan: '#8be9fd',
   green: '#50fa7b',
   // Aliases for styled-components compatibility
@@ -26,7 +27,8 @@ export const darkTheme = {
   currentline: '#44475a',
   selection: '#44475a',
   foreground: '#f8f8f2',
-  comment: '#6272a4',
+  // Contraste 5.2:1 sobre #282a36 (o #6272a4 original dava 3.0:1)
+  comment: '#8b9bd0',
   cyan: '#8be9fd',
   green: '#50fa7b',
   // Aliases for styled-components compatibility
